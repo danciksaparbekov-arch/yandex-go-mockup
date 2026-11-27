@@ -285,6 +285,171 @@
       transform: translateY(0);
       opacity: 1;
     }
+
+    /* Добавление карточек: FAB и форма */
+    .add-btn {
+      border: 0;
+      background-color: #FFFFFF;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .add-btn:active { background-color: var(--surface-card); }
+
+    .bottom-sheet { max-height: 92%; overflow-y: auto; }
+    .fld {
+      width: 100%;
+      height: 48px;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      background-color: var(--surface-card);
+      padding: 0 14px;
+      font: inherit;
+      font-size: 15px;
+      color: var(--text-primary);
+      outline: none;
+    }
+    .fld:focus { border-color: var(--accent-yellow); background-color: #FFFFFF; }
+    .fld-label { display: block; font-size: 12px; color: var(--text-secondary); margin: 0 0 4px 4px; }
+    .seg { flex: 1; }
+    .seg input { display: none; }
+    .seg span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--surface-card);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .seg input:checked + span { background-color: var(--text-primary); color: #FFFFFF; }
+    /* Редактирование текста */
+    .screen-detail.editing [contenteditable] {
+      outline: 1.5px dashed var(--accent-yellow);
+      outline-offset: 2px;
+      border-radius: 4px;
+      cursor: text;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    .screen-detail.editing [data-f="edit"] { background-color: var(--accent-yellow); }
+    /* ===== Главная и профиль ===== */
+    .screen-home { z-index: 10; transform: translateX(0); }
+    .screen-home.pushed { transform: translateX(-24%); opacity: .85; pointer-events: none; }
+    .screen-overlay { z-index: 12; transform: translateX(100%); pointer-events: none; box-shadow: -8px 0 28px rgba(0,0,0,.08); }
+    .screen-list.screen-overlay { z-index: 13; transform: translateX(100%); }
+    .screen-overlay.open, .screen-list.screen-overlay.open { transform: translateX(0); pointer-events: auto; }
+    .screen-overlay.open.pushed, .screen-list.screen-overlay.open.pushed { transform: translateX(-24%); opacity: .85; pointer-events: none; }
+    .screen-list.screen-overlay.pushed:not(.open) { transform: translateX(100%); }
+
+    .home-header { position: sticky; top: 0; z-index: 30; height: 74px; background: #fff; border-radius: 0 0 28px 28px;
+      display: grid; grid-template-columns: 48px 1fr 92px; align-items: center; padding: 0 10px 0 8px; transition: box-shadow .2s; }
+    .home-header.scrolled { box-shadow: 0 8px 22px rgba(0,0,0,.10); }
+    .hh-btn { width: 44px; height: 44px; border: 0; background: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .hh-btn:active { background: #F5F4F2; }
+    .hh-center { display: flex; flex-direction: column; align-items: center; }
+    .hh-logo { width: 150px; height: auto; display: block; }
+    .hh-addr { display: flex; align-items: center; gap: 4px; border: 0; background: none; font: inherit; font-size: 13.5px; color: #21201F; cursor: pointer; padding: 0; margin-top: -2px; }
+    .hh-plus { border: 0; background: none; padding: 0; cursor: pointer; justify-self: end; }
+    .hh-plus img { width: 82px; height: auto; display: block; }
+
+    .svc-grid { display: grid; grid-template-columns: 147px 147px; justify-content: space-between; padding: 14px 40px 0; row-gap: 12px; }
+    .svc { border: 0; background: none; padding: 0; font: inherit; cursor: pointer; text-align: center; }
+    .svc img { width: 147px; height: auto; display: block; }
+    .svc span { display: block; font-size: 14.5px; font-weight: 500; color: #21201F; margin-top: 1px; }
+    .svc-sub { font-style: normal; color: #8A8784; font-weight: 500; }
+    .svc:active img { opacity: .8; }
+    .ic-row { display: flex; overflow: hidden; padding: 14px 0 0 40px; }
+    .ic { flex: 0 0 85px; border: 0; background: none; padding: 0; font: inherit; cursor: pointer; text-align: center; }
+    .ic img { width: 54px; height: auto; display: block; margin: 0 auto; }
+    .ic span { display: block; font-size: 14px; font-weight: 500; color: #21201F; margin-top: 2px; white-space: nowrap; }
+    .ic-cut img { width: 30px; margin: 0; }
+    .ic-cut span { text-align: left; margin-left: 0; }
+    .dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+    .dots i { width: 9px; height: 9px; border-radius: 50%; background: #C9C7C3; }
+    .dots i.on { background: #21201F; }
+
+    .where { display: flex; align-items: center; width: calc(100% - 82px); margin: 20px 41px 0; height: 53px; border: 0; border-radius: 18px;
+      background: #EFEEEC; padding: 0 16px 0 18px; cursor: pointer; font: inherit; }
+    .where span { flex: 1; text-align: center; font-size: 17.5px; font-weight: 500; color: #21201F; }
+    .where:active { background: #E6E4E0; }
+    .recent { padding: 12px 41px 0; }
+    .rec { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; padding: 7px 0; cursor: pointer; font: inherit; text-align: left; }
+    .rec + .rec .rec-tx { border-top: 1px solid #ECEAE7; }
+    .rec-ic { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 14px; background: #F0EFEC; display: flex; align-items: center; justify-content: center; }
+    .rec-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 4px 0; }
+    .rec-tx b { font-size: 16.5px; font-weight: 400; color: #21201F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rec-tx small { font-size: 13.5px; color: #8A8784; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rec em { font-style: normal; font-size: 14px; color: #8A8784; }
+
+    .home-feed { padding: 18px 0 44px; }
+    .mason { display: flex; align-items: flex-start; gap: 19px; padding: 0 18px; }
+    .mason-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+    .rcard, .bcard { border: 0; background: none; padding: 0; font: inherit; text-align: left; cursor: pointer; display: block; width: 100%; }
+    .rcard:active .rimg, .bcard:active .rimg { opacity: .85; }
+    .rimg { width: 100%; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; background: #ECEAE6; position: relative; }
+    .rimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rname { font-size: 14.5px; font-weight: 500; color: #21201F; margin-top: 8px; line-height: 1.2; }
+    .rsub { font-size: 12.5px; color: #21201F; margin-top: 2px; display: flex; align-items: center; gap: 3px; }
+    .rtime { display: flex; align-items: center; gap: 5px; font-size: 17px; font-weight: 700; color: #21201F; margin-top: 4px; }
+    .adbadge { position: absolute; top: 8px; right: 8px; background: rgba(120,120,120,.55); color: #fff; font-size: 11px; border-radius: 9px; padding: 2px 8px; }
+    .adlink { display: flex; align-items: center; gap: 5px; color: #8A8784; font-size: 14px; margin-top: 5px; }
+    .adlink i { width: 16px; height: 16px; border-radius: 4px; background: #2F6BFF; color: #fff; font-style: normal; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .adlink i.go { border-radius: 50%; background: #6B6966; }
+
+    .carousel { margin: 26px 9px; background: #F5F4F2; border-radius: 26px; padding: 16px 0 16px 16px; }
+    .car-head { display: flex; align-items: center; gap: 12px; padding-right: 16px; margin-bottom: 12px; }
+    .car-head img { width: 46px; height: 46px; border-radius: 50%; }
+    .car-title { flex: 1; min-width: 0; }
+    .car-title b { display: block; font-size: 24px; font-weight: 800; letter-spacing: -0.03em; color: #21201F; line-height: 1.05; font-stretch: condensed; }
+    .car-title small { display: block; font-size: 14px; color: #8A8784; margin-top: 2px; }
+    .car-more { border: 0; background: #E8E6E2; border-radius: 18px; height: 36px; padding: 0 12px 0 16px; font: inherit; font-size: 14.5px; font-weight: 500; color: #21201F; display: flex; align-items: center; gap: 4px; cursor: pointer; }
+    .car-arrow { border: 0; background: none; padding: 0; cursor: pointer; margin-right: 6px; }
+    .car-items { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-right: 16px; }
+    .car-items::-webkit-scrollbar { display: none; }
+    .car-item { flex: 0 0 160px; background: #fff; border-radius: 22px; padding: 8px; border: 0; font: inherit; text-align: left; cursor: pointer; min-height: 240px; }
+    .car-item .ci-img { width: 100%; aspect-ratio: 1/1; border-radius: 18px; overflow: hidden; background: #fff; }
+    .car-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .car-item img.contain { object-fit: contain; }
+    .car-item b { display: block; font-size: 15.5px; font-weight: 600; color: #21201F; margin: 10px 6px 0; }
+    .car-item span { display: block; font-size: 14px; color: #21201F; margin: 6px 6px 8px; line-height: 1.25; }
+
+    .to-top { position: absolute; right: 10px; bottom: 14px; width: 62px; height: 62px; border-radius: 50%; border: 0; background: #fff;
+      box-shadow: 0 6px 22px rgba(0,0,0,.16); display: flex; align-items: center; justify-content: center; z-index: 11; cursor: pointer;
+      opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s, transform .2s; }
+    .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+
+    .screen-profile { background: #fff; }
+    .pf-back { width: 44px; height: 44px; border: 0; background: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .pf-back:active { background: #F5F4F2; }
+    .pf-back-top { position: absolute; left: 8px; top: 10px; z-index: 5; }
+    .pf-sticky { position: sticky; top: 0; z-index: 20; height: 74px; display: flex; align-items: center; justify-content: center; background: #fff;
+      border-radius: 0 0 28px 28px; box-shadow: 0 8px 22px rgba(0,0,0,.10); opacity: 0; pointer-events: none; transition: opacity .2s; margin-bottom: -74px; }
+    .pf-sticky.show { opacity: 1; pointer-events: auto; }
+    .pf-sticky .pf-back { position: absolute; left: 8px; top: 15px; }
+    .pf-sticky-tx { text-align: center; }
+    .pf-sticky-tx b { display: block; font-size: 17px; font-weight: 600; }
+    .pf-sticky-tx small { display: block; font-size: 13px; color: #8A8784; }
+    .pf-head { text-align: center; padding-top: 28px; }
+    .pf-avatar { width: 98px; height: 98px; border-radius: 50%; display: block; margin: 0 auto; }
+    .pf-head h1 { margin: 14px 0 0; font-size: 23px; font-weight: 600; letter-spacing: -0.01em; }
+    .pf-head h1 svg, .pf-sticky-tx svg { display: inline-block; }
+    .pf-head p { margin: 2px 0 0; font-size: 14px; color: #8A8784; }
+    .pf-quick { display: grid; grid-template-columns: repeat(4, 1fr); padding: 22px 6px 0; }
+    .pf-quick button { border: 0; background: none; font: inherit; font-size: 14px; font-weight: 500; color: #21201F; cursor: pointer; padding: 0; }
+    .pf-quick button span { display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%; background: #F5F4F2; margin: 0 auto 6px; }
+    .pf-quick button:active span { background: #E8E6E2; }
+    .pf-card { margin: 18px 18px 0; background: #F5F4F2; border-radius: 26px; overflow: hidden; }
+    .pf-last { margin-bottom: 40px; }
+    .pf-row { display: flex; align-items: center; gap: 14px; width: 100%; border: 0; background: none; font: inherit; text-align: left; padding: 0 16px 0 16px; cursor: pointer; min-height: 62px; position: relative; }
+    .pf-row:active { background: #EAE8E4; }
+    .pf-row + .pf-row::before { content: ''; position: absolute; left: 62px; right: 18px; top: 0; height: 1px; background: #E6E4E0; }
+    .pf-row i { width: 30px; display: flex; justify-content: center; flex: 0 0 30px; }
+    .pf-row div { flex: 1; padding: 12px 0; }
+    .pf-row b { display: block; font-size: 17px; font-weight: 400; color: #21201F; }
+    .pf-row small { display: block; font-size: 14px; color: #8A8784; margin-top: 1px; }
+    .pf-visa { border: 1.5px solid #21201F; border-radius: 8px; padding: 1px 6px; font-weight: 800; font-style: italic; color: #1A1F71; font-size: 15px; background: #fff; }
   </style>
 </head>
 <body>
@@ -303,10 +468,103 @@
 
   <main class="app-viewport" id="appViewport">
 
+
+    <!-- =========================================================
+         ГЛАВНАЯ СТРАНИЦА (стартовый экран)
+    ========================================================== -->
+    <section id="screenHome" class="screen screen-home" aria-label="Yandex Go">
+      <header class="home-header" id="homeHeader">
+        <button type="button" id="menuBtn" class="hh-btn" aria-label="Menu">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#21201F" stroke-width="2.6" stroke-linecap="round"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg>
+        </button>
+        <div class="hh-center">
+          <img src="assets/home/logo.jpg" alt="Yandex Go" class="hh-logo">
+          <button type="button" class="hh-addr" onclick="showToast('Address: Isa Akhunbayev 186/5')"><span>Isa Akhunbayev 186/5</span><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#21201F"/><path d="M10 7.5l4.5 4.5-4.5 4.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <button type="button" class="hh-plus" aria-label="Plus" onclick="showToast('Yandex Plus: 39 points')"><img src="assets/home/badge.jpg" alt="39"></button>
+      </header>
+
+      <div class="svc-grid">
+        <button type="button" class="svc" onclick="showToast('Delivery')"><img src="assets/home/svc_delivery.jpg" alt=""><span>Delivery</span></button>
+        <button type="button" class="svc" onclick="showToast('Food')"><img src="assets/home/svc_food.jpg" alt=""><span>Food</span></button>
+        <button type="button" class="svc" onclick="showToast('Charge’n’Go')"><img src="assets/home/svc_charge.jpg" alt=""><span>Charge'n'Go</span></button>
+        <button type="button" class="svc" onclick="showToast('Taxi')"><img src="assets/home/svc_taxi.jpg" alt=""><span>Taxi <i class="svc-sub">• from 4 min</i></span></button>
+      </div>
+
+      <div class="ic-row">
+        <button type="button" class="ic" onclick="showToast('Scooters')"><img src="assets/home/ic_scooters.jpg" alt=""><span>Scooters</span></button>
+        <button type="button" class="ic" onclick="showToast('Shops')"><img src="assets/home/ic_shops.jpg" alt=""><span>Shops</span></button>
+        <button type="button" class="ic" onclick="showToast('Transport')"><img src="assets/home/ic_transport.jpg" alt=""><span>Transport</span></button>
+        <button type="button" class="ic" onclick="showToast('City to City')"><img src="assets/home/ic_c2c.jpg" alt=""><span>City to City</span></button>
+        <button type="button" class="ic ic-cut" onclick="showToast('Navigator')"><img src="assets/home/ic_navigator.jpg" alt=""><span>Navigator</span></button>
+      </div>
+      <div class="dots"><i class="on"></i><i></i></div>
+
+      <button type="button" class="where" onclick="showToast('Where to?')">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#21201F" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>
+        <span>Where to?</span><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#21201F"/><path d="M10 7.5l4.5 4.5-4.5 4.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <div class="recent">
+        <button type="button" class="rec" onclick="showToast('Dordoi Market, S Exit')">
+          <span class="rec-ic"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2a7.2 7.2 0 0 0-7.2 7.2c0 5.2 7.2 12.8 7.2 12.8s7.2-7.6 7.2-12.8A7.2 7.2 0 0 0 12 2z" fill="#8A8784"/><circle cx="12" cy="9.2" r="2.8" fill="#fff"/></svg></span>
+          <span class="rec-tx"><b>Dordoi Market,...arket, S Exit</b><small>Kovry Market, D... Market, Bishkek</small></span>
+          <em>55 min</em>
+        </button>
+        <button type="button" class="rec" onclick="showToast('Ibraimov 249Г')">
+          <span class="rec-ic"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2a7.2 7.2 0 0 0-7.2 7.2c0 5.2 7.2 12.8 7.2 12.8s7.2-7.6 7.2-12.8A7.2 7.2 0 0 0 12 2z" fill="#8A8784"/><circle cx="12" cy="9.2" r="2.8" fill="#fff"/></svg></span>
+          <span class="rec-tx"><b>Ibraimov 249Г</b><small>Bishkek</small></span>
+          <em>45 min</em>
+        </button>
+      </div>
+
+      <div id="homeFeed" class="home-feed"></div>
+    </section>
+
+    <button type="button" id="toTopBtn" class="to-top" aria-label="Back to top">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#21201F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg>
+    </button>
+
+    <!-- =========================================================
+         ПРОФИЛЬ (открывается из меню на главной)
+    ========================================================== -->
+    <section id="screenProfile" class="screen screen-overlay screen-profile" aria-label="Profile">
+      <div class="pf-sticky" id="pfSticky">
+        <button type="button" class="pf-back" aria-label="Back" onclick="popScreen()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#21201F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button>
+        <div class="pf-sticky-tx"><b>Danislam <svg width="22" height="22" viewBox="0 0 24 24" style="vertical-align:-3px"><circle cx="12" cy="12" r="10.5" fill="#21201F"/><path d="M10 7.5l4.5 4.5-4.5 4.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>Danislam2@yandex.ru</small></div>
+      </div>
+      <button type="button" class="pf-back pf-back-top" aria-label="Back" onclick="popScreen()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#21201F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button>
+      <div class="pf-head">
+        <img src="assets/home/avatar.jpg" alt="" class="pf-avatar">
+        <h1>Danislam <svg width="22" height="22" viewBox="0 0 24 24" style="vertical-align:-3px"><circle cx="12" cy="12" r="10.5" fill="#21201F"/><path d="M10 7.5l4.5 4.5-4.5 4.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
+        <p>Danislam2@yandex.ru</p>
+      </div>
+      <div class="pf-quick">
+        <button type="button" onclick="pushScreen(screenList)"><span><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#21201F"/><path d="M12 6.5V12l3.5 2.2" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Orders</button>
+        <button type="button" onclick="showToast('Support')"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 13V12a8 8 0 0 1 16 0v1" stroke="#21201F" stroke-width="2.4" stroke-linecap="round"/><rect x="2.5" y="11.5" width="3.8" height="6.5" rx="1.9" fill="#21201F"/><rect x="17.7" y="11.5" width="3.8" height="6.5" rx="1.9" fill="#21201F"/><path d="M19.5 17.5c0 1.9-1.6 3.5-3.5 3.5h-2.5" stroke="#21201F" stroke-width="2.2" stroke-linecap="round"/></svg></span>Support</button>
+        <button type="button" onclick="showToast('Addresses')"><span><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2a7.2 7.2 0 0 0-7.2 7.2c0 5.2 7.2 12.8 7.2 12.8s7.2-7.6 7.2-12.8A7.2 7.2 0 0 0 12 2z" fill="#21201F"/><circle cx="12" cy="9.2" r="2.8" fill="#fff"/></svg></span>Addresses</button>
+        <button type="button" onclick="showToast('Settings')"><span><svg width="26" height="26" viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4.9a7.7 7.7 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.7 7.7 0 0 0-1.7 1l-2.4-.9-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-.9a7.7 7.7 0 0 0 1.7 1L11 21h4l.4-2.9a7.7 7.7 0 0 0 1.7-1l2.4.9 2-3.4z" fill="#21201F"/><circle cx="13" cy="12" r="3" fill="#F5F4F2"/></svg></span>Settings</button>
+      </div>
+      <div class="pf-card">
+        <button type="button" class="pf-row" onclick="showToast('Cashback and discounts')"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="#21201F"><rect x="3" y="10" width="18" height="11" rx="2.2"/><rect x="2" y="6.5" width="20" height="4.5" rx="1.8"/><path d="M12 6.5C10 2.5 6 3.5 7.2 5.8c.7 1.2 3 .7 4.8.7zm0 0c2-4 6-3 4.8-.7-.7 1.2-3 .7-4.8.7z"/><rect x="11" y="6.5" width="2" height="14.5" fill="#F5F4F2"/></svg></i><div><b>Cashback and discounts</b><small>Enter promo code</small></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#21201F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button type="button" class="pf-row" onclick="showToast('Payment methods')"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="#21201F"><rect x="2" y="5" width="20" height="14" rx="3.5"/><rect x="2" y="9" width="20" height="2.4" fill="#F5F4F2"/><rect x="5" y="14" width="6" height="2" rx="1" fill="#F5F4F2"/></svg></i><div><b>Payment methods</b><small>Visa •••• 3687</small></div><span class="pf-visa">VISA</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#21201F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="pf-card">
+        <button type="button" class="pf-row" onclick="showToast('Earn as a driver')"><i><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#21201F"/><circle cx="12" cy="12" r="3" fill="#F5F4F2"/><path d="M12 3.5v5M3.5 10.5l5 1.5M20.5 10.5l-5 1.5M7 20l3-5M17 20l-3-5" stroke="#F5F4F2" stroke-width="2.6" stroke-linecap="round"/></svg></i><div><b>Earn as a driver</b></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#21201F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button type="button" class="pf-row" onclick="showToast('Improve maps')"><i><svg width="24" height="24" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z" fill="#21201F"/></svg></i><div><b>Improve maps</b><small>Add places, fix errors</small></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#21201F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button type="button" class="pf-row" onclick="showToast('Business account')"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="#21201F"><rect x="2" y="7" width="20" height="13" rx="3"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7" fill="none" stroke="#21201F" stroke-width="2"/><rect x="2" y="12" width="20" height="1.6" fill="#F5F4F2"/><rect x="10.5" y="11" width="3" height="3.6" rx=".8" fill="#F5F4F2"/></svg></i><div><b>Business account</b></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#21201F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button type="button" class="pf-row" onclick="showToast('Family account')"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="#21201F"><circle cx="9" cy="8" r="3.6"/><path d="M2 20c0-3.6 3.1-6 7-6s7 2.4 7 6z"/><circle cx="17" cy="9" r="2.8"/><path d="M17 13.5c3 0 5.5 1.8 5.5 4.5v2h-5.2c0-2.3-.8-4.3-2.4-5.7.6-.5 1.3-.8 2.1-.8z"/></svg></i><div><b>Family account</b></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#21201F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button type="button" class="pf-row" onclick="showToast('Safety')"><i><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2.2l8 3v6.3c0 5-3.4 8.8-8 10.3-4.6-1.5-8-5.3-8-10.3V5.2z" fill="#21201F"/><path d="M12 5.2v14.4c-2.8-1.2-5-3.9-5-8V7.4z" fill="#F5F4F2"/></svg></i><div><b>Safety</b></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#21201F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="pf-card pf-last">
+        <button type="button" class="pf-row" onclick="showToast('Information')"><i><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#21201F"/><circle cx="12" cy="7.6" r="1.4" fill="#fff"/><rect x="10.8" y="10.2" width="2.4" height="7" rx="1.2" fill="#fff"/></svg></i><div><b>Information</b></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#21201F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </section>
+
     <!-- =========================================================
          SCREEN 1: MY RIDES AND ORDERS (HOME LIST VIEW)
     ========================================================== -->
-    <section id="screenList" class="screen screen-list" aria-label="My rides and orders">
+    <section id="screenList" class="screen screen-list screen-overlay" aria-label="My rides and orders">
       <!-- Sticky Top Header -->
       <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-sm px-4 h-[56px] flex items-center justify-center relative">
         <button
@@ -321,6 +579,9 @@
           </svg>
         </button>
         <h1 class="text-[18px] font-medium tracking-[-0.01em] text-[#21201F]">My rides and orders</h1>
+        <button type="button" id="addBtn" aria-label="Add card" onclick="openAddSheet()" class="add-btn absolute right-3 w-10 h-10 rounded-full flex items-center justify-center">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
       </header>
 
       <!-- Horizontal Filter Pills -->
@@ -376,10 +637,9 @@
       <!-- Main Feed Container -->
       <div class="pb-10" id="ordersFeed">
 
-        <!-- SECTION: IN PROGRESS -->
-        <div class="feed-section" data-category="scooters">
-          <h2 class="text-[15px] font-normal text-[#8A8784] px-4 mt-1 mb-2.5">In progress</h2>
-          <div class="mx-4 mb-5 bg-[#F5F4F2] rounded-[22px] p-3.5">
+        <!-- Шаблон карточки самоката (скрыт): из него клонируются карточки Scooters; секция «In progress» удалена -->
+        <div id="cardTemplates" hidden>
+          <div class="mx-4 mb-5 bg-[#F5F4F2] rounded-[22px] p-3.5" data-card-id="scooter" data-roles="Title,Price,Button label">
             <!-- Top Row -->
             <div class="flex items-center gap-3 mb-3">
               <div class="w-[44px] h-[44px] bg-white rounded-[12px] flex items-center justify-center flex-shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
@@ -431,7 +691,7 @@
         </div>
 
         <!-- SECTION: FRIDAY, NOVEMBER 13 -->
-        <div class="feed-section" data-category="taxi" id="section-nov-13">
+        <div class="feed-section" data-category="taxi" data-date="2026-11-13" id="section-nov-13">
           <h2 class="text-[15px] font-normal text-[#8A8784] px-4 mt-1 mb-2.5">Friday, November 13</h2>
           <div class="px-4 space-y-2.5">
 
@@ -439,7 +699,7 @@
             <article
               class="ride-card clickable"
               data-ride-id="ride1"
-              onclick="openDetail('detail-1')"
+              onclick="openDetail('detail-1')" data-detail="detail-1"
               role="button"
               tabindex="0"
             >
@@ -476,7 +736,7 @@
             <article
               class="ride-card clickable"
               data-ride-id="ride2"
-              onclick="openDetail('detail-2')"
+              onclick="openDetail('detail-2')" data-detail="detail-2"
               role="button"
               tabindex="0"
             >
@@ -507,7 +767,7 @@
             <article
               class="ride-card clickable"
               data-ride-id="ride3"
-              onclick="openDetail('detail-3')"
+              onclick="openDetail('detail-3')" data-detail="detail-3"
               role="button"
               tabindex="0"
             >
@@ -538,10 +798,10 @@
         </div>
 
         <!-- SECTION: THURSDAY, NOVEMBER 05 -->
-        <div class="feed-section" data-category="delivery">
+        <div class="feed-section" data-category="delivery" data-date="2026-11-05">
           <h2 class="text-[15px] font-normal text-[#8A8784] px-4 mt-5 mb-2.5">Thursday, November 05</h2>
           <div class="px-4">
-            <article class="ride-card">
+            <article class="ride-card clickable" data-card-id="deliv-1105" role="button" tabindex="0">
               <!-- Red 3D Delivery Box SVG -->
               <div class="w-[48px] h-[48px] rounded-[14px] bg-[#ECEAE6] flex items-center justify-center flex-shrink-0">
                 <svg width="38" height="38" viewBox="0 0 44 44" fill="none">
@@ -571,10 +831,10 @@
         </div>
 
         <!-- SECTION: TUESDAY, NOVEMBER 03 -->
-        <div class="feed-section" data-category="delivery">
+        <div class="feed-section" data-category="delivery" data-date="2026-11-03">
           <h2 class="text-[15px] font-normal text-[#8A8784] px-4 mt-5 mb-2.5">Tuesday, November 03</h2>
           <div class="px-4">
-            <article class="ride-card">
+            <article class="ride-card clickable" data-card-id="deliv-1103" role="button" tabindex="0">
               <div class="w-[48px] h-[48px] rounded-[14px] bg-[#ECEAE6] flex items-center justify-center flex-shrink-0">
                 <svg width="38" height="38" viewBox="0 0 44 44" fill="none">
                   <ellipse cx="22" cy="39" rx="15" ry="2.2" fill="#21201F" fill-opacity="0.1"/>
@@ -647,27 +907,28 @@
               <path d="M12 19l-7-7 7-7"></path>
             </svg>
           </button>
+          <button type="button" data-f="edit" aria-label="Edit text" onclick="toggleEdit(this.closest('.screen-detail'))" class="ml-auto h-10 min-w-10 px-2 rounded-full flex items-center justify-center active:bg-black/5 transition-colors text-[16px] font-semibold text-[#21201F]"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="transparent" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14.5 7.5l3 3"/></svg></button>
         </div>
 
         <!-- Composite 3D White Sedan + Driver Avatar -->
         <div class="flex items-center justify-center mt-1 mb-2.5 px-4">
           <div class="relative flex items-center justify-center" style="width: 206px; height: 98px;">
             <!-- 3D-style Three-Quarter White Sedan (BYD E2) -->
-            <svg class="absolute left-0 bottom-0" width="124" height="78" style="--car-a:#FFFFFF;--car-b:#DDE0E6"><use href="#carPod"/></svg>
+            <svg data-f="carsvg" class="absolute left-0 bottom-0" width="124" height="78" style="--car-a:#FFFFFF;--car-b:#DDE0E6"><use href="#carPod"/></svg>
 
             <!-- Driver 1 Avatar (Zhusukeyev Baktiyar Kumarbekovich - Blue Polo Shirt) -->
             <div class="driver-avatar-frame absolute right-1 top-0.5">
-              <img src="avatars/driver1.jpg" alt="Driver" class="w-full h-full object-cover" />
+              <img data-f="avatar" src="avatars/driver1.jpg" alt="Driver" class="w-full h-full object-cover" />
             </div>
           </div>
         </div>
 
-        <h1 class="text-[26px] font-semibold text-center text-[#21201F] tracking-[-0.015em]">Taxi Economy, 16:55</h1>
+        <h1 data-f="title" class="text-[26px] font-semibold text-center text-[#21201F] tracking-[-0.015em]">Taxi Economy, 16:55</h1>
       </div>
 
       <!-- Help Button -->
       <div class="px-4 mt-2 mb-3.5">
-        <button
+        <button data-f="help"
           type="button"
           onclick="openHelpSheet('Taxi Economy, 16:55')"
           class="w-full h-[50px] bg-[#F5F4F2] active:bg-[#EAE8E4] rounded-[15px] flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer"
@@ -794,7 +1055,7 @@
                 <path d="M6 12.2L10.8 11H14.8L17.5 16.5L15.3 17.5L13.6 14.2L12.5 19.5H10L10.8 13.5L6.5 14.4L6 12.2Z" fill="#21201F"/>
               </svg>
             </div>
-            <div class="text-[17px] text-[#21201F] leading-[1.3]">
+            <div data-f="from" class="text-[17px] text-[#21201F] leading-[1.3]">
               Dordoi Market, Dzhunkhai Market, South Exit
             </div>
           </div>
@@ -813,8 +1074,8 @@
               </svg>
             </div>
             <div>
-              <div class="text-[17px] text-[#21201F] leading-[1.3]">Isa Akhunbayev Street, 186/5</div>
-              <div class="text-[14.5px] text-[#8A8784] mt-0.5">Ride duration: 1 h 18 min</div>
+              <div data-f="to" class="text-[17px] text-[#21201F] leading-[1.3]">Isa Akhunbayev Street, 186/5</div>
+              <div data-f="duration" class="text-[14.5px] text-[#8A8784] mt-0.5">Ride duration: 1 h 18 min</div>
             </div>
           </div>
         </div>
@@ -826,14 +1087,14 @@
 
         <div class="px-4 py-2.5 flex items-center justify-between gap-3">
           <div>
-            <div class="text-[17px] text-[#21201F] leading-snug">Zhusukeyev Baktiyar Kumarbekovich</div>
+            <div data-f="driver" class="text-[17px] text-[#21201F] leading-snug">Zhusukeyev Baktiyar Kumarbekovich</div>
             <div class="text-[14.5px] text-[#8A8784]">Driver</div>
           </div>
           <div class="flex items-center gap-1 text-[17px] font-medium text-[#21201F] flex-shrink-0">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="#21201F">
               <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
             </svg>
-            <span>4.88</span>
+            <span data-f="rating">4.88</span>
           </div>
         </div>
 
@@ -841,10 +1102,10 @@
 
         <div class="px-4 py-2.5 flex items-center justify-between gap-3">
           <div>
-            <div class="text-[17px] text-[#21201F] leading-snug">White BYD E2</div>
+            <div data-f="car" class="text-[17px] text-[#21201F] leading-snug">White BYD E2</div>
             <div class="text-[14.5px] text-[#8A8784]">Economy service class</div>
           </div>
-          <div class="text-[17px] font-medium text-[#21201F] tracking-[0.01em] flex-shrink-0">
+          <div data-f="plate" class="text-[17px] font-medium text-[#21201F] tracking-[0.01em] flex-shrink-0">
             01KG964AZV
           </div>
         </div>
@@ -861,7 +1122,7 @@
               <svg width="13" height="15" viewBox="0 0 14 16" fill="none">
                 <path d="M8.5 1L2 9.2H7.2L5.5 15L12 6.8H6.8L8.5 1Z" fill="#F59E0B"/>
               </svg>
-              <span><span class="som">C</span>476</span>
+              <span data-f="price"><span class="som">C</span>476</span>
             </div>
           </div>
 
@@ -869,7 +1130,7 @@
 
           <div class="flex items-center justify-between">
             <span class="text-[17.5px] font-semibold text-[#21201F]">Total</span>
-            <span class="text-[23px] font-medium text-[#21201F]"><span class="som">C</span>476</span>
+            <span data-f="total" class="text-[23px] font-medium text-[#21201F]"><span class="som">C</span>476</span>
           </div>
 
           <!-- White VISA Card Pill -->
@@ -886,7 +1147,7 @@
 
       <!-- Bottom Actions Card -->
       <section class="mx-4 mt-4 mb-9 bg-[#F5F4F2] rounded-[18px] overflow-hidden">
-        <button
+        <button data-f="carrier"
           type="button"
           onclick="openActionSheet('carrier', 'Zhusukeyev Baktiyar Kumarbekovich', '01KG964AZV')"
           class="w-full px-4 py-3.5 flex items-center justify-between active:bg-[#EAE8E4] transition-colors text-left"
@@ -902,7 +1163,7 @@
 
         <div class="h-[1px] bg-[#EAE8E4] ml-[52px]"></div>
 
-        <button
+        <button data-f="email"
           type="button"
           onclick="openActionSheet('email', 'Taxi Economy, 16:55', 'C476')"
           class="w-full px-4 py-3.5 flex items-center justify-between active:bg-[#EAE8E4] transition-colors text-left"
@@ -921,7 +1182,7 @@
 
         <div class="h-[1px] bg-[#EAE8E4] ml-[52px]"></div>
 
-        <button
+        <button data-f="delete"
           type="button"
           onclick="openActionSheet('delete', 'Taxi Economy, 16:55', 'ride1')"
           class="w-full px-4 py-3.5 flex items-center justify-between active:bg-[#EAE8E4] transition-colors text-left"
@@ -961,6 +1222,7 @@
               <path d="M12 19l-7-7 7-7"></path>
             </svg>
           </button>
+          <button type="button" data-f="edit" aria-label="Edit text" onclick="toggleEdit(this.closest('.screen-detail'))" class="ml-auto h-10 min-w-10 px-2 rounded-full flex items-center justify-center active:bg-black/5 transition-colors text-[16px] font-semibold text-[#21201F]"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="transparent" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14.5 7.5l3 3"/></svg></button>
         </div>
 
         <!-- Composite 3D Metallic Silver-Gray Sedan (Toyota Wish) + Driver Avatar -->
@@ -976,7 +1238,7 @@
           </div>
         </div>
 
-        <h1 class="text-[26px] font-semibold text-center text-[#21201F] tracking-[-0.015em]">Taxi Economy, 14:07</h1>
+        <h1 data-f="title" class="text-[26px] font-semibold text-center text-[#21201F] tracking-[-0.015em]">Taxi Economy, 14:07</h1>
       </div>
 
       <!-- Help Button -->
@@ -1104,7 +1366,7 @@
                 <path d="M6 12.2L10.8 11H14.8L17.5 16.5L15.3 17.5L13.6 14.2L12.5 19.5H10L10.8 13.5L6.5 14.4L6 12.2Z" fill="#21201F"/>
               </svg>
             </div>
-            <div class="text-[17px] text-[#21201F] leading-[1.3]">
+            <div data-f="from" class="text-[17px] text-[#21201F] leading-[1.3]">
               Emgekchil-4 Street, 36
             </div>
           </div>
@@ -1121,7 +1383,7 @@
               </svg>
             </div>
             <div>
-              <div class="text-[17px] text-[#21201F] leading-[1.3]">Dordoi Market, Dzhunkhai Market, South Exit</div>
+              <div data-f="to" class="text-[17px] text-[#21201F] leading-[1.3]">Dordoi Market, Dzhunkhai Market, South Exit</div>
               <div class="text-[14.5px] text-[#8A8784] mt-0.5">Ride duration: 15 min</div>
             </div>
           </div>
@@ -1134,7 +1396,7 @@
 
         <div class="px-4 py-2.5 flex items-center justify-between gap-3">
           <div>
-            <div class="text-[17px] text-[#21201F] leading-snug">Makhammat Uulu Kay&middot;ym</div>
+            <div data-f="driver" class="text-[17px] text-[#21201F] leading-snug">Makhammat Uulu Kay&middot;ym</div>
             <div class="text-[14.5px] text-[#8A8784]">Driver</div>
           </div>
           <div class="flex items-center gap-1 text-[17px] font-medium text-[#21201F] flex-shrink-0">
@@ -1152,7 +1414,7 @@
             <div class="text-[17px] text-[#21201F] leading-snug">Gray Toyota Wish</div>
             <div class="text-[14.5px] text-[#8A8784]">Economy service class</div>
           </div>
-          <div class="text-[17px] font-medium text-[#21201F] tracking-[0.01em] flex-shrink-0">
+          <div data-f="plate" class="text-[17px] font-medium text-[#21201F] tracking-[0.01em] flex-shrink-0">
             B4609AS
           </div>
         </div>
@@ -1176,7 +1438,7 @@
 
           <div class="flex items-center justify-between">
             <span class="text-[17.5px] font-semibold text-[#21201F]">Total</span>
-            <span class="text-[23px] font-medium text-[#21201F]"><span class="som">C</span>200</span>
+            <span data-f="total" class="text-[23px] font-medium text-[#21201F]"><span class="som">C</span>200</span>
           </div>
 
           <div class="mt-3.5 bg-white rounded-[12px] px-3.5 py-3 flex items-center justify-between">
@@ -1266,6 +1528,7 @@
               <path d="M12 19l-7-7 7-7"></path>
             </svg>
           </button>
+          <button type="button" data-f="edit" aria-label="Edit text" onclick="toggleEdit(this.closest('.screen-detail'))" class="ml-auto h-10 min-w-10 px-2 rounded-full flex items-center justify-center active:bg-black/5 transition-colors text-[16px] font-semibold text-[#21201F]"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="transparent" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14.5 7.5l3 3"/></svg></button>
         </div>
 
         <!-- Composite 3D White Sedan (Changan Qiyuan Q05) + Driver Avatar -->
@@ -1281,7 +1544,7 @@
           </div>
         </div>
 
-        <h1 class="text-[26px] font-semibold text-center text-[#21201F] tracking-[-0.015em]">Taxi Economy, 10:08</h1>
+        <h1 data-f="title" class="text-[26px] font-semibold text-center text-[#21201F] tracking-[-0.015em]">Taxi Economy, 10:08</h1>
       </div>
 
       <!-- Help Button -->
@@ -1405,7 +1668,7 @@
                 <path d="M6 12.2L10.8 11H14.8L17.5 16.5L15.3 17.5L13.6 14.2L12.5 19.5H10L10.8 13.5L6.5 14.4L6 12.2Z" fill="#21201F"/>
               </svg>
             </div>
-            <div class="text-[17px] text-[#21201F] leading-[1.3]">
+            <div data-f="from" class="text-[17px] text-[#21201F] leading-[1.3]">
               Isa Akhunbayev Street, 186/5
             </div>
           </div>
@@ -1422,7 +1685,7 @@
               </svg>
             </div>
             <div>
-              <div class="text-[17px] text-[#21201F] leading-[1.3]">Emgekchil-4 Street, 36</div>
+              <div data-f="to" class="text-[17px] text-[#21201F] leading-[1.3]">Emgekchil-4 Street, 36</div>
               <div class="text-[14.5px] text-[#8A8784] mt-0.5">Ride duration: 43 min</div>
             </div>
           </div>
@@ -1435,7 +1698,7 @@
 
         <div class="px-4 py-2.5 flex items-center justify-between gap-3">
           <div>
-            <div class="text-[17px] text-[#21201F] leading-snug">Zhumabayev Erali</div>
+            <div data-f="driver" class="text-[17px] text-[#21201F] leading-snug">Zhumabayev Erali</div>
             <div class="text-[14.5px] text-[#8A8784]">Driver</div>
           </div>
           <div class="flex items-center gap-1 text-[17px] font-medium text-[#21201F] flex-shrink-0">
@@ -1453,7 +1716,7 @@
             <div class="text-[17px] text-[#21201F] leading-snug">White Changan Qiyuan Q05</div>
             <div class="text-[14.5px] text-[#8A8784]">Economy service class</div>
           </div>
-          <div class="text-[17px] font-medium text-[#21201F] tracking-[0.01em] flex-shrink-0">
+          <div data-f="plate" class="text-[17px] font-medium text-[#21201F] tracking-[0.01em] flex-shrink-0">
             01KG290BCQ
           </div>
         </div>
@@ -1477,7 +1740,7 @@
 
           <div class="flex items-center justify-between">
             <span class="text-[17.5px] font-semibold text-[#21201F]">Total</span>
-            <span class="text-[23px] font-medium text-[#21201F]"><span class="som">C</span>600</span>
+            <span data-f="total" class="text-[23px] font-medium text-[#21201F]"><span class="som">C</span>600</span>
           </div>
 
           <div class="mt-3.5 bg-white rounded-[12px] px-3.5 py-3 flex items-center justify-between">
@@ -1596,6 +1859,7 @@
     // Return to "My rides and orders" Home List Screen
     function closeDetail() {
       if (!activeDetailScreen) return;
+      if (activeDetailScreen.classList.contains('editing')) toggleEdit(activeDetailScreen);
       stickyDetailBar.classList.remove('visible');
       activeDetailScreen.classList.remove('active');
       screenList.classList.remove('pushed');
@@ -1603,7 +1867,7 @@
     }
 
     // Track scroll on detail screens to reveal sticky rounded white top bar
-    document.querySelectorAll('.screen-detail').forEach((screen) => {
+    function bindDetailScroll(screen) {
       screen.addEventListener('scroll', () => {
         if (activeDetailScreen !== screen) return;
         if (screen.scrollTop > 118) {
@@ -1612,7 +1876,8 @@
           stickyDetailBar.classList.remove('visible');
         }
       }, { passive: true });
-    });
+    }
+    document.querySelectorAll('.screen-detail').forEach(bindDetailScroll);
 
     // Filter Pills Interactivity
     function setFilter(category) {
@@ -1637,6 +1902,7 @@
           sec.classList.add('hidden');
         }
       });
+      syncHeadings();
     }
 
     document.querySelectorAll('.filter-pill').forEach((pill) => {
@@ -1648,7 +1914,7 @@
       if (activePill && activePill.dataset.filter !== 'all') {
         setFilter('all');
       } else {
-        showToast('My rides and orders');
+        popScreen();
       }
     });
 
@@ -1665,6 +1931,8 @@
     }
 
     function openHelpSheet(orderTitle) {
+      if (activeDetailScreen) orderTitle = activeDetailScreen.dataset.title || orderTitle;
+      orderTitle = esc(orderTitle);
       openSheet(`
         <h3 class="text-[19px] font-bold text-[#21201F] mb-1">Help with order</h3>
         <p class="text-[13.5px] text-[#8A8784] mb-4">${orderTitle}</p>
@@ -1687,6 +1955,18 @@
     }
 
     function openActionSheet(type, param1, param2) {
+      // Если открыт экран поездки — берём актуальные (возможно, отредактированные) тексты
+      if (activeDetailScreen) {
+        const live = (k) => activeDetailScreen.querySelector(`[data-f="${k}"]`);
+        if (type === 'carrier') {
+          if (live('driver')) param1 = unitText(live('driver'));
+          if (live('plate')) param2 = unitText(live('plate'));
+        } else if (type === 'email' || type === 'delete') {
+          param1 = activeDetailScreen.dataset.title || param1;
+        }
+      }
+      param1 = esc(param1);
+      param2 = esc(param2);
       if (type === 'carrier') {
         openSheet(`
           <h3 class="text-[19px] font-bold text-[#21201F] mb-3">Carrier and partner</h3>
@@ -1736,21 +2016,32 @@
       const card = document.querySelector(`[data-ride-id="${rideId}"]`);
       if (card) {
         card.style.display = 'none';
-        checkNov13Section();
+        refreshSection(card);
+        const rec = customRecs.find((r) => r.id === rideId);
+        if (rec) {
+          customRecs = customRecs.filter((r) => r.id !== rideId);
+          saveCustom();
+        }
         showToast('Record deleted from history', 'Undo', () => {
-          card.style.display = 'flex';
-          checkNov13Section();
+          card.style.display = '';
+          if (rec) {
+            customRecs.push(rec);
+            saveCustom();
+          }
+          refreshSection(card);
         });
       }
     }
 
-    function checkNov13Section() {
-      const section = document.getElementById('section-nov-13');
+    // Скрыть секцию даты, если в ней не осталось видимых карточек
+    function refreshSection(card) {
+      const section = card.closest('.feed-section');
       if (!section) return;
-      const visibleCards = Array.from(section.querySelectorAll('.ride-card')).filter(
+      const visibleCards = Array.from(section.querySelectorAll('.ride-card, [data-custom]')).filter(
         (el) => el.style.display !== 'none'
       );
       section.style.display = visibleCards.length === 0 ? 'none' : '';
+      syncHeadings();
     }
 
     function showToast(message, actionLabel = '', actionCallback = null) {
@@ -1775,8 +2066,830 @@
       }, 3400);
     }
 
+    // =========================================================
+    // ДОБАВЛЕНИЕ КАРТОЧЕК (хранение в localStorage)
+    // =========================================================
+    const STORE_KEY = 'ygo-custom-cards-v1';
+    const DRIVER_PRESETS = [
+      { name: 'Zhusukeyev Baktiyar Kumarbekovich', avatar: 'avatars/driver1.jpg', car: 'White BYD E2', plate: '01KG964AZV', rating: '4.88', colors: ['#FFFFFF', '#DDE0E6'] },
+      { name: 'Makhammat Uulu Kay\u00b7ym', avatar: 'avatars/driver2.jpg', car: 'Gray Toyota Wish', plate: 'B4609AS', rating: '4.93', colors: ['#C9CED6', '#9097A2'] },
+      { name: 'Zhumabayev Erali', avatar: 'avatars/driver3.jpg', car: 'White Changan Qiyuan Q05', plate: '01KG290BCQ', rating: '4.88', colors: ['#FFFFFF', '#DDE0E6'] },
+      { name: 'Sultanov Taaleybek Toktorovich', avatar: 'avatars/driver4.jpg', car: 'Gray Hyundai Sonata', plate: '01KG135ANW', rating: '4.82', colors: ['#C9CED6', '#9097A2'] },
+      { name: 'Imataliyev Nursultan Aydaraliyevich', avatar: 'avatars/driver5.jpg', car: 'Orange Hyundai Sonata', plate: '08KG357ASY', rating: '4.8', colors: ['#F2A65A', '#C9732C'] }
+    ];
+
+    // Готовые карточки «Yesterday» (из скриншотов приложения); в localStorage не пишутся
+    const SEED_RECS = [
+      { id: 'cseed1', type: 'scooter', help: true, date: '2026-11-26', time: '20:49', from: 'Chyngyz Aytmatov Avenue, 403', to: '', price: 63, minutes: 0,
+        driver: '', car: '', plate: '', rating: '', avatar: 'avatars/driver1.jpg', colors: ['#FFFFFF', '#DDE0E6'] },
+      { id: 'cseed2', type: 'scooter', date: '2026-11-26', time: '20:39', from: 'Kalyk Akiev Street, 57', to: '', price: 6, minutes: 0,
+        driver: '', car: '', plate: '', rating: '', avatar: 'avatars/driver1.jpg', colors: ['#FFFFFF', '#DDE0E6'] },
+      { id: 'cseed3', type: 'taxi', fresh: true, date: '2026-11-26', time: '17:02', from: 'Ibraimov Street, 249\u0413', to: 'Isa Akhunbayev Street, 186/1', price: 497, minutes: 49,
+        driver: 'Sultanov Taaleybek Toktorovich', car: 'Gray Hyundai Sonata', plate: '01KG135ANW', rating: '4.82', avatar: 'avatars/driver4.jpg', colors: ['#C9CED6', '#9097A2'] },
+      { id: 'cseed4', type: 'taxi', fresh: true, date: '2026-11-26', time: '15:19', from: 'Dordoi Market, Dzhunkhai Market, South Exit', to: 'Ibraimov Street, 249\u0413', price: 263, minutes: 19,
+        driver: 'Imataliyev Nursultan Aydaraliyevich', car: 'Orange Hyundai Sonata', plate: '08KG357ASY', rating: '4.8', avatar: 'avatars/driver5.jpg', colors: ['#F2A65A', '#C9732C'] }
+    ];
+
+    const STAR_PATH = 'M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z';
+    const PHONE_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6.6 3.4l2.5-.6 1.9 4.3-2 1.4a11 11 0 0 0 5.9 5.9l1.4-2 4.3 1.9-.6 2.5c-.3 1.1-1.3 1.8-2.4 1.7C10 17.5 6.5 14 4.9 5.8c-.1-1.1.6-2 1.7-2.4z" fill="#21201F"/></svg>';
+
+    function esc(value) {
+      return String(value).replace(/[&<>"']/g, (c) => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+      ));
+    }
+
+    // Данные из localStorage считаем недоверенными: проверяем форму каждой записи
+    function isValidRec(r) {
+      return r && typeof r === 'object'
+        && /^c[a-z0-9]{3,20}$/.test(r.id)
+        && (r.type === 'taxi' || r.type === 'delivery' || r.type === 'scooter')
+        && /^\d{4}-\d{2}-\d{2}$/.test(r.date)
+        && /^\d{2}:\d{2}$/.test(r.time)
+        && ['from', 'to', 'driver', 'car', 'plate', 'rating', 'avatar'].every((k) => typeof r[k] === 'string')
+        && Number.isFinite(r.price)
+        && Number.isFinite(r.minutes)
+        && Array.isArray(r.colors) && r.colors.length === 2
+        && r.colors.every((c) => /^#[0-9A-Fa-f]{6}$/.test(c))
+        && DRIVER_PRESETS.some((p) => p.avatar === r.avatar);
+    }
+
+    function loadCustom() {
+      try {
+        const list = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+        return Array.isArray(list) ? list.filter(isValidRec) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCustom() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(customRecs));
+      } catch (e) { /* хранилище недоступно — карточки живут до перезагрузки */ }
+    }
+
+    let customRecs = loadCustom();
+
+    function cardTitle(rec) {
+      const names = { taxi: 'Taxi Economy, ', delivery: 'Delivery, ', scooter: 'Scooters, ' };
+      return names[rec.type] + rec.time;
+    }
+
+    function dateLabel(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const day = new Date(y, m - 1, d);
+      const diff = Math.round((new Date().setHours(0, 0, 0, 0) - day.getTime()) / 86400000);
+      if (diff === 0) return 'Today';
+      if (diff === 1) return 'Yesterday';
+      return day.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: '2-digit' });
+    }
+
+    function cardTime(card) {
+      if (card.dataset.time) return card.dataset.time;
+      const m = card.textContent.match(/(\d{2}:\d{2})/);
+      return m ? m[1] : '00:00';
+    }
+
+    function setPrice(node, amount) {
+      const som = document.createElement('span');
+      som.className = 'som';
+      som.textContent = 'C';
+      node.replaceChildren(som, document.createTextNode(String(amount)));
+    }
+
+    function formatDuration(min) {
+      return min >= 60 ? `${Math.floor(min / 60)} h ${min % 60} min` : `${min} min`;
+    }
+
+    // Не дублировать заголовок даты, если подряд идут секции одного дня (такси + доставка)
+    function syncHeadings() {
+      let prevDate = null;
+      document.querySelectorAll('#ordersFeed .feed-section').forEach((sec) => {
+        const shown = !sec.classList.contains('hidden') && sec.style.display !== 'none';
+        const h2 = sec.querySelector('h2');
+        if (!shown || !sec.dataset.date) return;
+        const same = sec.dataset.date === prevDate;
+        if (h2) h2.style.display = same ? 'none' : '';
+        sec.style.marginTop = same ? '10px' : '';
+        prevDate = sec.dataset.date;
+      });
+    }
+
+    function somNode() {
+      const som = document.createElement('span');
+      som.className = 'som';
+      som.textContent = 'C';
+      return som;
+    }
+
+    // Звёзды оценки: общий ряд для карточки и экрана поездки, исчезает после выбора
+    function makeStars(rec, size) {
+      const row = document.createElement('div');
+      row.dataset.stars = rec.id;
+      row.className = size > 40 ? 'flex justify-center gap-4 mt-4 mb-5' : 'flex justify-center gap-5 basis-full pt-2 pb-1';
+      for (let i = 1; i <= 5; i++) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Rate ' + i);
+        b.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><path d="${STAR_PATH}" fill="#F2C230"/></svg>`;
+        b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          document.querySelectorAll(`[data-stars="${rec.id}"]`).forEach((n) => n.remove());
+          showToast('Thanks for your rating');
+        });
+        row.appendChild(b);
+      }
+      return row;
+    }
+
+    function buildCard(rec) {
+      const scooterTpl = document.querySelector('[data-card-id="scooter"]');
+      let tpl;
+      if (rec.type === 'taxi') tpl = document.querySelector('.ride-card[data-ride-id="ride1"]');
+      else if (rec.type === 'scooter' && rec.help) tpl = scooterTpl;
+      else tpl = document.querySelector('.feed-section[data-category="delivery"] .ride-card:not([data-custom])');
+      const card = tpl.cloneNode(true);
+      ['onclick', 'style', 'data-ride-id', 'data-card-id', 'data-detail', 'role', 'tabindex'].forEach((a) => card.removeAttribute(a));
+      card.classList.remove('clickable');
+      card.dataset.rideId = rec.id;
+      card.dataset.custom = '1';
+      card.dataset.time = rec.time;
+      if (rec.type === 'taxi') card.dataset.detail = 'detail-' + rec.id;
+
+      const open = () => (rec.type === 'taxi' ? openDetail('detail-' + rec.id) : openCardSheet(card));
+      const makeClickable = (el) => {
+        el.classList.add('clickable');
+        el.style.cursor = 'pointer';
+        el.setAttribute('role', 'button');
+        el.tabIndex = 0;
+        el.addEventListener('click', open);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open();
+          }
+        });
+      };
+
+      if (rec.type === 'scooter' && rec.help) {
+        // Карточка самоката с кнопкой Help: клон «In progress» + строка адреса
+        card.classList.remove('mx-4', 'mb-5');
+        card.dataset.roles = 'Title,Details,Price,Button label';
+        const row = card.firstElementChild;
+        const textBlock = row.children[1];
+        const sub = document.createElement('div');
+        sub.className = 'text-[15px] text-[#8A8784] truncate mt-0.5';
+        sub.textContent = rec.from;
+        textBlock.children[0].textContent = cardTitle(rec);
+        textBlock.appendChild(sub);
+        row.lastElementChild.replaceChildren(document.createTextNode(rec.price.toFixed(1) + ' '), somNode());
+        card.querySelector('button').onclick = () => openHelpSheet(cardTitle(rec));
+        makeClickable(row);
+        return card;
+      }
+
+      const [icon, textBlock, priceBlock] = card.children;
+      if (rec.type === 'scooter') {
+        card.replaceChild(scooterTpl.querySelector('.flex.items-center.gap-3 > div:first-child').cloneNode(true), icon);
+        textBlock.children[0].textContent = cardTitle(rec);
+        textBlock.children[1].textContent = rec.from;
+        priceBlock.replaceChildren(document.createTextNode(rec.price.toFixed(1) + ' '), somNode());
+      } else {
+        textBlock.children[0].textContent = cardTitle(rec);
+        // как в приложении: адрес «откуда» и «куда» одной строкой
+        textBlock.children[1].textContent = rec.type === 'taxi' ? `${rec.from} ${rec.to}` : `${rec.from} → ${rec.to}`;
+        setPrice(priceBlock, rec.price);
+      }
+      if (rec.fresh) {
+        card.classList.add('flex-wrap');
+        card.appendChild(makeStars(rec, 42));
+      }
+      makeClickable(card);
+      return card;
+    }
+
+    function buildDetail(rec) {
+      const el = document.getElementById('detail-1').cloneNode(true);
+      const title = cardTitle(rec);
+      const q = (k) => el.querySelector(`[data-f="${k}"]`);
+      el.id = 'detail-' + rec.id;
+      el.classList.remove('active');
+      el.dataset.title = title;
+      el.setAttribute('aria-label', title);
+
+      q('title').textContent = title;
+      q('help').onclick = () => openHelpSheet(title);
+      q('from').textContent = rec.from;
+      q('to').textContent = rec.to;
+      q('duration').textContent = 'Ride duration: ' + formatDuration(rec.minutes);
+      q('driver').textContent = rec.driver;
+      q('rating').textContent = rec.rating;
+      q('car').textContent = rec.car;
+      q('plate').textContent = rec.plate;
+      q('avatar').src = rec.avatar;
+      q('carsvg').style.setProperty('--car-a', rec.colors[0]);
+      q('carsvg').style.setProperty('--car-b', rec.colors[1]);
+      setPrice(q('price'), rec.price);
+      setPrice(q('total'), rec.price);
+      if (rec.fresh) {
+        const helpBtn = q('help');
+        const row = helpBtn.parentElement;
+        row.classList.add('flex', 'gap-2.5');
+        helpBtn.classList.add('flex-1');
+        const call = helpBtn.cloneNode(true);
+        call.removeAttribute('data-f');
+        call.onclick = () => showToast('Calling the driver\u2026');
+        const tmp = document.createElement('div');
+        tmp.innerHTML = PHONE_SVG;
+        call.querySelector('svg').replaceWith(tmp.firstChild);
+        call.querySelector('span').textContent = 'Call';
+        row.insertBefore(call, helpBtn);
+        row.before(makeStars(rec, 46));
+      }
+      q('carrier').onclick = () => openActionSheet('carrier', rec.driver, rec.plate);
+      q('email').onclick = () => openActionSheet('email', title, 'C' + rec.price);
+      q('delete').onclick = () => openActionSheet('delete', title, rec.id);
+      return el;
+    }
+
+    // Вставка карточки в ленту: секция по дате и категории, внутри — по времени (новые сверху)
+    function insertCard(rec, card) {
+      const feed = document.getElementById('ordersFeed');
+      const sections = Array.from(feed.querySelectorAll('.feed-section'));
+      const category = rec.type === 'scooter' ? 'scooters' : rec.type;
+      let sec = sections.find((s) => s.dataset.date === rec.date && s.dataset.category === category);
+      if (!sec) {
+        sec = document.createElement('div');
+        sec.className = 'feed-section';
+        sec.dataset.category = category;
+        sec.dataset.date = rec.date;
+        const h2 = document.createElement('h2');
+        h2.className = 'text-[15px] font-normal text-[#8A8784] px-4 mt-5 mb-2.5';
+        h2.textContent = dateLabel(rec.date);
+        const wrap = document.createElement('div');
+        wrap.className = 'px-4';
+        sec.append(h2, wrap);
+        const next = sections.find((s) => s.dataset.date && s.dataset.date < rec.date);
+        feed.insertBefore(sec, next || document.getElementById('lavkaEmptyState'));
+      }
+      const wrap = sec.lastElementChild;
+      wrap.classList.add('space-y-2.5');
+      const before = Array.from(wrap.children).find((c) => cardTime(c) < rec.time);
+      wrap.insertBefore(card, before || null);
+      sec.style.display = '';
+    }
+
+    function renderCustom(rec) {
+      const card = buildCard(rec);
+      if (rec.type === 'taxi') {
+        const detail = buildDetail(rec);
+        appViewport.insertBefore(detail, sheetBackdrop);
+        bindDetailScroll(detail);
+      }
+      insertCard(rec, card);
+      return card;
+    }
+
+    // =========================================================
+    // РЕДАКТИРОВАНИЕ ТЕКСТА (правки хранятся в localStorage)
+    // =========================================================
+    // «Единица текста» — элемент с собственным текстом вне svg. Ключ правки: владелец + порядковый номер.
+    const EDITS_KEY = 'ygo-edits-v1';
+    const PENCIL_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="transparent" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14.5 7.5l3 3"/></svg>';
+
+    function loadEdits() {
+      const out = {};
+      try {
+        const raw = JSON.parse(localStorage.getItem(EDITS_KEY) || '{}');
+        if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+          Object.entries(raw).forEach(([k, v]) => {
+            if (/^[\w-]+:\d+$/.test(k) && typeof v === 'string' && v.length <= 200) out[k] = v;
+          });
+        }
+      } catch (e) { /* битые данные игнорируем */ }
+      return out;
+    }
+
+    let edits = loadEdits();
+
+    function saveEdits() {
+      try {
+        localStorage.setItem(EDITS_KEY, JSON.stringify(edits));
+      } catch (e) { /* хранилище недоступно */ }
+    }
+
+    function textUnits(root) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, {
+        acceptNode: (n) => (n.closest('svg, .som, [data-f="edit"]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT)
+      });
+      const units = [];
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        if (Array.from(n.childNodes).some((c) => c.nodeType === 3 && c.nodeValue.trim())) units.push(n);
+      }
+      return units;
+    }
+
+    function ownTextNodes(el) {
+      return Array.from(el.childNodes).filter((c) => c.nodeType === 3 && c.nodeValue.trim());
+    }
+
+    function unitText(el) {
+      return ownTextNodes(el).map((n) => n.nodeValue).join(' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function setUnitText(el, value) {
+      const nodes = ownTextNodes(el);
+      if (!nodes.length) return;
+      const first = nodes[0].nodeValue;
+      const lead = first.match(/^\s*/)[0];
+      const trail = first.match(/\s*$/)[0];
+      nodes[0].nodeValue = lead + value + trail;
+      nodes.slice(1).forEach((n) => { n.nodeValue = ''; });
+    }
+
+    function ownerOf(root) {
+      return root.id || root.dataset.rideId || root.dataset.cardId;
+    }
+
+    function applyEditsTo(root) {
+      const owner = ownerOf(root);
+      if (!owner) return;
+      textUnits(root).forEach((u, i) => {
+        const v = edits[owner + ':' + i];
+        if (v !== undefined) setUnitText(u, v);
+      });
+    }
+
+    function applyAllEdits() {
+      document.querySelectorAll('.screen-detail, .ride-card, [data-card-id]').forEach(applyEditsTo);
+      document.querySelectorAll('.screen-detail').forEach((screen) => {
+        const t = screen.querySelector('[data-f="title"]');
+        if (t) {
+          screen.dataset.title = unitText(t);
+          screen.setAttribute('aria-label', unitText(t));
+        }
+      });
+    }
+
+    // Записать текст в единицу карточки (и в хранилище правок)
+    function setCardText(card, index, value) {
+      const unit = textUnits(card)[index];
+      const owner = ownerOf(card);
+      if (!unit || !owner) return;
+      setUnitText(unit, value);
+      edits[owner + ':' + index] = value;
+    }
+
+    function cardForScreen(screen) {
+      return document.querySelector(`.ride-card[data-detail="${screen.id}"]`);
+    }
+
+    // После правки на экране поездки переносим название, адрес и сумму в карточку ленты
+    function syncCardFromScreen(screen) {
+      const card = cardForScreen(screen);
+      const f = (k) => screen.querySelector(`[data-f="${k}"]`);
+      const title = f('title') ? unitText(f('title')) : '';
+      if (title) {
+        screen.dataset.title = title;
+        screen.setAttribute('aria-label', title);
+        if (screen === activeDetailScreen) stickyDetailTitle.textContent = title;
+      }
+      if (!card) return;
+      if (title) setCardText(card, 0, title);
+      if (f('from') && f('to')) setCardText(card, 1, (unitText(f('from')) + ' ' + unitText(f('to'))).trim());
+      if (f('total') && unitText(f('total'))) setCardText(card, 2, unitText(f('total')));
+    }
+
+    function toggleEdit(screen) {
+      if (!screen) return;
+      const btn = screen.querySelector('[data-f="edit"]');
+      const units = textUnits(screen);
+      if (!screen.classList.contains('editing')) {
+        screen._snap = units.map(unitText);
+        units.forEach((u) => {
+          u.contentEditable = 'plaintext-only';
+          if (u.contentEditable !== 'plaintext-only') u.contentEditable = 'true';
+          u.spellcheck = false;
+          Array.from(u.children).forEach((c) => { c.contentEditable = 'false'; });
+        });
+        screen.classList.add('editing');
+        btn.textContent = 'Done';
+        if (units[0]) units[0].focus();
+        return;
+      }
+      const owner = ownerOf(screen);
+      units.forEach((u, i) => {
+        const snap = screen._snap ? screen._snap[i] : unitText(u);
+        let val = unitText(u).slice(0, 200);
+        if (!val) val = snap;
+        u.removeAttribute('contenteditable');
+        Array.from(u.children).forEach((c) => c.removeAttribute('contenteditable'));
+        if (val !== unitText(u)) setUnitText(u, val);
+        if (val !== snap) edits[owner + ':' + i] = val;
+      });
+      screen.classList.remove('editing');
+      screen._snap = null;
+      btn.innerHTML = PENCIL_SVG;
+      syncCardFromScreen(screen);
+      saveEdits();
+      showToast('Changes saved');
+    }
+
+    // Пока идёт редактирование, кнопки экрана не срабатывают (кроме «Done» и «Назад»)
+    document.addEventListener('click', (e) => {
+      const screen = e.target.closest && e.target.closest('.screen-detail.editing');
+      if (!screen) return;
+      if (e.target.closest('[data-f="edit"]') || e.target.closest('button[onclick="closeDetail()"]')) return;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+
+    document.addEventListener('keydown', (e) => {
+      const el = e.target;
+      if (!el || !el.isContentEditable || !el.closest('.screen-detail.editing')) return;
+      if (e.key === 'Enter') {
+        e.preventDefault();
+      } else if (e.key === ' ' && el.closest('button')) {
+        // пробел внутри <button> по умолчанию не печатается
+        e.preventDefault();
+        document.execCommand('insertText', false, ' ');
+      }
+    }, true);
+
+    // Карточки без своего экрана (доставка, самокат): правка через лист
+    function openCardSheet(card) {
+      const units = textUnits(card);
+      const roles = (card.dataset.roles || 'Title,Details,Price').split(',');
+      const rows = units.map((u, i) => `
+        <div><label class="fld-label" for="eU${i}">${esc(roles[i] || 'Text ' + (i + 1))}</label>
+        <input class="fld" id="eU${i}" maxlength="120"></div>`).join('');
+      const del = card.dataset.rideId
+        ? '<button type="button" id="eDel" class="h-[48px] px-4 rounded-[14px] bg-[#FDECEA] text-[#E53935] text-[15px] font-semibold">Delete</button>'
+        : '';
+      openSheet(`
+        <h3 class="text-[19px] font-bold text-[#21201F] mb-3.5">Edit card</h3>
+        <form id="editForm" novalidate class="space-y-3">
+          ${rows}
+          <div class="flex gap-2.5 pt-1">
+            ${del}
+            <button type="button" onclick="closeSheet()" class="flex-1 h-[48px] rounded-[14px] bg-[#F5F4F2] text-[#21201F] text-[15px] font-semibold">Cancel</button>
+            <button type="submit" class="flex-1 h-[48px] rounded-[14px] bg-[#FFCC00] active:bg-[#F2C200] text-[#21201F] text-[15px] font-semibold">Save</button>
+          </div>
+        </form>
+      `);
+      units.forEach((u, i) => { document.getElementById('eU' + i).value = unitText(u); });
+      const delBtn = document.getElementById('eDel');
+      if (delBtn) {
+        delBtn.addEventListener('click', () => openActionSheet('delete', unitText(units[0]), card.dataset.rideId));
+      }
+      document.getElementById('editForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        units.forEach((u, i) => {
+          const v = document.getElementById('eU' + i).value.trim().slice(0, 120);
+          if (v && v !== unitText(u)) setCardText(card, i, v);
+        });
+        saveEdits();
+        closeSheet();
+        showToast('Card updated');
+      });
+    }
+
+    // Карточки доставки уже кликабельны; у самоката кликабельна верхняя строка
+    document.querySelectorAll('.ride-card[data-card-id]').forEach((c) => {
+      c.addEventListener('click', () => openCardSheet(c));
+    });
+    const scooterCard = document.querySelector('[data-card-id="scooter"]');
+    if (scooterCard) {
+      const row = scooterCard.querySelector('.flex.items-center.gap-3');
+      row.style.cursor = 'pointer';
+      row.addEventListener('click', () => openCardSheet(scooterCard));
+    }
+
+    const appViewport = document.getElementById('appViewport');
+    SEED_RECS.forEach(renderCustom);
+    customRecs.forEach(renderCustom);
+    applyAllEdits();
+    syncHeadings();
+
+    // ---- Форма добавления ----
+    function openAddSheet() {
+      const pad = (n) => String(n).padStart(2, '0');
+      const now = new Date();
+      const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      const time = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      openSheet(`
+        <h3 class="text-[19px] font-bold text-[#21201F] mb-3.5">Add card</h3>
+        <form id="addForm" novalidate class="space-y-3">
+          <div class="flex gap-2">
+            <label class="seg"><input type="radio" name="type" value="taxi" checked><span>Taxi</span></label>
+            <label class="seg"><input type="radio" name="type" value="delivery"><span>Delivery</span></label>
+            <label class="seg"><input type="radio" name="type" value="scooter"><span>Scooter</span></label>
+          </div>
+          <div class="flex gap-2">
+            <div class="flex-1"><label class="fld-label" for="fDate">Date</label><input class="fld" id="fDate" name="date" type="date" value="${today}" required></div>
+            <div class="flex-1"><label class="fld-label" for="fTime">Time</label><input class="fld" id="fTime" name="time" type="time" value="${time}" required></div>
+          </div>
+          <div><label class="fld-label" for="fFrom">From</label><input class="fld" id="fFrom" name="from" maxlength="80" placeholder="Pickup address" required></div>
+          <div id="toWrap"><label class="fld-label" for="fTo">To</label><input class="fld" id="fTo" name="to" maxlength="80" placeholder="Destination address" required></div>
+          <div><label class="fld-label" for="fPrice">Price, C</label><input class="fld" id="fPrice" name="price" type="number" inputmode="decimal" min="0.1" max="99999" step="any" placeholder="0" required></div>
+          <div id="taxiFields" class="space-y-3">
+            <div><label class="fld-label" for="fDriver">Driver (optional)</label><input class="fld" id="fDriver" name="driver" maxlength="60" placeholder="Random if empty"></div>
+            <div class="flex gap-2">
+              <div class="flex-1"><label class="fld-label" for="fCar">Car (optional)</label><input class="fld" id="fCar" name="car" maxlength="40"></div>
+              <div class="flex-1"><label class="fld-label" for="fPlate">Plate (optional)</label><input class="fld" id="fPlate" name="plate" maxlength="12"></div>
+            </div>
+          </div>
+          <div id="addErr" class="text-[13px] text-[#E53935] hidden"></div>
+          <div class="flex gap-2.5 pt-1">
+            <button type="button" onclick="closeSheet()" class="flex-1 h-[48px] rounded-[14px] bg-[#F5F4F2] text-[#21201F] text-[15px] font-semibold">Cancel</button>
+            <button type="submit" class="flex-1 h-[48px] rounded-[14px] bg-[#FFCC00] active:bg-[#F2C200] text-[#21201F] text-[15px] font-semibold">Add</button>
+          </div>
+        </form>
+      `);
+      const form = document.getElementById('addForm');
+      form.addEventListener('change', () => {
+        const t = form.elements.type.value;
+        document.getElementById('taxiFields').classList.toggle('hidden', t !== 'taxi');
+        document.getElementById('toWrap').classList.toggle('hidden', t === 'scooter');
+      });
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        submitAddForm(form);
+      });
+    }
+
+    function submitAddForm(form) {
+      const f = form.elements;
+      const val = (name) => f[name].value.trim();
+      const type = f.type.value;
+      const price = type === 'scooter' ? Math.round(Number(val('price')) * 10) / 10 : Math.round(Number(val('price')));
+      const err = document.getElementById('addErr');
+      let problem = '';
+      if (!val('date') || !val('time')) problem = 'Pick date and time.';
+      else if (!val('from') || (type !== 'scooter' && !val('to'))) problem = 'Fill in the address fields.';
+      else if (!(price >= 0.1 && price <= 99999)) problem = 'Price must be from 0.1 to 99999.';
+      if (problem) {
+        err.textContent = problem;
+        err.classList.remove('hidden');
+        return;
+      }
+      const preset = DRIVER_PRESETS[Math.floor(Math.random() * DRIVER_PRESETS.length)];
+      const rec = {
+        id: 'c' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36),
+        type,
+        date: val('date'),
+        time: val('time'),
+        from: val('from'),
+        to: type === 'scooter' ? '' : val('to'),
+        price,
+        minutes: 12 + Math.floor(Math.random() * 34),
+        driver: (type === 'taxi' && val('driver')) || preset.name,
+        car: (type === 'taxi' && val('car')) || preset.car,
+        plate: (type === 'taxi' && val('plate')) || preset.plate,
+        rating: preset.rating,
+        avatar: preset.avatar,
+        colors: preset.colors
+      };
+      if (!isValidRec(rec)) {
+        err.textContent = 'Could not add this card — check the fields.';
+        err.classList.remove('hidden');
+        return;
+      }
+      customRecs.push(rec);
+      saveCustom();
+      const card = renderCustom(rec);
+      closeSheet();
+      setFilter('all');
+      card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      showToast('Card added');
+    }
+
+    // =========================================================
+    // ГЛАВНАЯ: навигация между экранами и лента
+    // =========================================================
+    const screenHome = document.getElementById('screenHome');
+    const screenProfile = document.getElementById('screenProfile');
+    const toTopBtn = document.getElementById('toTopBtn');
+    const navStack = []; // экраны, открытые поверх главной (профиль, поездки)
+
+    function pushScreen(el) {
+      if (navStack[navStack.length - 1] === el) return;
+      const under = navStack.length ? navStack[navStack.length - 1] : screenHome;
+      under.classList.add('pushed');
+      el.classList.add('open');
+      navStack.push(el);
+      updateToTop();
+    }
+
+    function popScreen() {
+      const el = navStack.pop();
+      if (!el) return;
+      el.classList.remove('open');
+      const under = navStack.length ? navStack[navStack.length - 1] : screenHome;
+      under.classList.remove('pushed');
+      updateToTop();
+    }
+
+    function updateToTop() {
+      toTopBtn.classList.toggle('show', navStack.length === 0 && screenHome.scrollTop > 500);
+    }
+
+    screenHome.addEventListener('scroll', () => {
+      document.getElementById('homeHeader').classList.toggle('scrolled', screenHome.scrollTop > 4);
+      updateToTop();
+    }, { passive: true });
+    toTopBtn.addEventListener('click', () => screenHome.scrollTo({ top: 0, behavior: 'smooth' }));
+    document.getElementById('menuBtn').addEventListener('click', () => pushScreen(screenProfile));
+
+    const pfSticky = document.getElementById('pfSticky');
+    screenProfile.addEventListener('scroll', () => {
+      pfSticky.classList.toggle('show', screenProfile.scrollTop > 150);
+    }, { passive: true });
+
+    // Данные ленты. r — ресторан, b — баннер, ad — реклама; carousel — подборка на всю ширину
+    const DASH = '–';
+    const rest = (img, name, cuisine, rating, time) => ({ t: 'r', img, name, cuisine, rating, time: time.replace('-', DASH) });
+    const ban = (img, ratio) => ({ t: 'b', img, ratio });
+    const CAROUSELS = {
+      diyar: { title: 'Дияр Экспресс', more: true, items: [
+        { img: 'c_diyar1', head: '435 som', text: 'Лагман гуйру', contain: true },
+        { img: 'c_diyar2', head: '275 som', text: 'Шашлык из баранины', contain: true }] },
+      savings: { title: 'Savings await', sub: 'Black Friday is here', arrow: true, items: [
+        { img: 'c_sav1', head: 'KFC', text: '40% off the combo' },
+        { img: 'c_sav2', head: '40% off', text: 'On burger at Burger Station' }] },
+      dolce: { title: 'La Dolce Vita', more: true, items: [
+        { img: 'c_dolce1', head: '625 som', text: 'Пицца Ла Финта', contain: true },
+        { img: 'c_dolce2', head: '220 som', text: 'Спагетти', contain: true }] },
+      max: { title: 'Max Burger', more: true, items: [
+        { img: 'c_max1', head: '275 som', text: 'Запеченная шаурма' },
+        { img: 'c_max2', head: '330 som', text: 'Max бургер с 2 котлетами' }] }
+    };
+    const FEED = [
+      [rest('kazan', 'Казан шаверма', 'Fast food', '4.5', '35-45'), ban('b_sweet', '390/640'),
+       rest('faiza', 'Фаиза', 'Kyrgyz', '4.8', '45-55'), rest('mrbbq', 'Mr. BBQ', 'Burgers', '4.6', '20-30')],
+      'diyar',
+      [ban('b_40', '390/640'), rest('burgerstation', 'Burger Station', 'Fast food', '4.6', '35-45'),
+       rest('woklagman', 'Wok Lagman', 'Wok', '4.4', '35-45'), rest('moyburger', 'Мой бургер', 'Burgers', '4.6', '25-35'),
+       rest('kfc', 'KFC', 'Fast food', '4.6', '25-35'), rest('boso', 'Boso lagman', 'Wok', '4.5', '45-55'),
+       ban('b_prebook', '390/640'), rest('mantovarka', 'Mantovarka', 'Eastern', '4.8', '25-35'),
+       rest('shaq24', 'Shaq 24', 'Fast food', '4.6', '25-35'), rest('masahiro', 'Masahiro', 'Japanese', '4.5', '30-40'),
+       rest('aziya', 'Азия суши', 'Sushi', '4.7', '60-70'), rest('tashkent', 'Ташкент №1 плов самсы', 'Eastern', '4.5', '25-35'),
+       ban('b_prices', '390/640'), rest('yaposhkin', 'Yaposhkin Rolls', 'Sushi', '4.7', '50-60'),
+       rest('omar', 'Омар Хайям lounge', 'Kyrgyz', '4.7', '60-70'), rest('domplova', 'Дом плова', 'Eastern', '4.5', '60-70'),
+       rest('makaronnaya', 'Макаронная Кофейня', 'European', '4.5', '60-70'), rest('kulikov', 'Kulikov Coffee', 'European', '4.6', '50-60')],
+      'savings',
+      [rest('capito', 'Capito', 'European', '4.6', '30-40'), rest('ashlyanfu', 'Ашлянфу №1', 'Kyrgyz', '4.5', '35-45'),
+       rest('shefl', 'Шеф лагман', 'Eastern', '4.4', '105-115'), rest('giraffe', 'Giraffe Coffee', 'European', '4.8', '60-70'),
+       { t: 'ad', img: 'bayloto', name: 'Кыргызстандын расмий лотереясы — билеттер 1 сомдон', link: 'click.bayloto.kg', go: true },
+       rest('plovnaya', 'Пловная', 'Uzbek', '4.6', '30-40'),
+       rest('primesushi', 'Prime sushi', 'Sushi', '4.5', '30-40'), rest('esenbay', 'Эсенбайдын жаны самса', '', '4.5', '40-50'),
+       rest('aldo', 'Aldo coffee', 'European', '4.8', '60-70'), rest('katana', 'Katana Sushi', 'Chicken', '4.4', '45-55'),
+       ban('b_sweet', '390/640'), rest('greenchicken', 'GreenChicken', 'Korean', '4.7', '55-65'),
+       rest('redfish', 'Red Fish', 'Pizza', '4.6', '40-50'), rest('samurai', 'Самурай', 'Japanese', '4.4', '40-50'),
+       ban('b_sweet', '390/640'), rest('sushiworld', 'Sushi World', 'Sushi', '4.6', '60-70')],
+      'dolce',
+      [rest('chickenrice', 'Chicken Rice', 'Chicken', '4.5', '45-55'), rest('iesushi', 'ie sushi', 'Sushi', '4.8', '50-60'),
+       rest('grilbishkek', 'Гриль Бишкек', 'Chicken', '4.7', '45-55'), ban('b_40', '390/640'),
+       rest('ziya', 'Ziya', 'Turkish', '4.4', '60-70'), rest('navigator', 'Navigator', 'European', '4.5', '70-80'),
+       rest('sushi1', 'Sushi №1', 'Sushi', '4.4', '55-65'), rest('tatami', 'Татами', 'Japanese', '4.6', '60-70'),
+       ban('b_prebook', '390/640'), rest('momsfood', "Mom's Food", 'Korean', '4.5', '60-70'),
+       rest('hinkali', 'Хинкальный дом', 'Khinkali', '4.5', '80-90'), rest('grilzhar', 'Гриль Жар и птица', 'Chicken', '4.6', '40-50'),
+       rest('nyburger', 'New york burger', 'Burgers', '4.9', '45-55'), rest('skyberry', 'Skyberry', 'European', '4.6', '65-75'),
+       rest('sushibox', 'Sushi Box', 'Snacks', '4.4', '65-75'),
+       { t: 'ad', img: 'playerok', ratio: '390/292', name: 'Telegram Stars по выгодной цене на Playerok!', link: 'playerok.com', letter: 'P' },
+       rest('travelers', 'Travelers Coffee', 'Salads', '4.8', '70-80'), rest('dolcevita', 'Dolce Vita Pizzeria', 'Italian', '4.4', '65-75')],
+      'max',
+      [ban('b_sweet', '390/640'), rest('koreana', 'Koreana Family', 'Korean', '4.7', '70-80')]
+    ];
+
+    const STAR_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="#21201F"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>';
+    const COURIER_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#21201F"><circle cx="15.5" cy="4.2" r="2.2"/><path d="M4 21l2.2-8.4 4.4-1.9 2.2 3.2h5v2.4h-6.2l-1.6-2.2-1.1 3.2L10 21H7.6zM2 11.2h4.6v2.2H2z"/><rect x="2" y="7" width="6.2" height="5" rx="1.4"/></svg>';
+    const IMG_DIR = 'assets/home/';
+
+    function el(tag, cls, text) {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text !== undefined) n.textContent = text;
+      return n;
+    }
+
+    function imgBox(src, ratio, cls) {
+      const box = el('div', cls || 'rimg');
+      if (ratio) box.style.aspectRatio = ratio;
+      const im = document.createElement('img');
+      im.src = IMG_DIR + src + '.jpg';
+      im.alt = '';
+      im.loading = 'lazy';
+      box.appendChild(im);
+      return box;
+    }
+
+    function buildFeedCard(it) {
+      if (it.t === 'b') {
+        const b = el('button', 'bcard');
+        b.type = 'button';
+        b.appendChild(imgBox(it.img, it.ratio));
+        b.addEventListener('click', () => showToast('Promo'));
+        return b;
+      }
+      const b = el('button', 'rcard');
+      b.type = 'button';
+      b.appendChild(imgBox(it.img, it.ratio));
+      if (it.t === 'ad') {
+        b.firstChild.appendChild(el('span', 'adbadge', 'Ad'));
+        b.appendChild(el('div', 'rname', it.name));
+        const link = el('div', 'adlink');
+        const mark = el('i', it.go ? 'go' : '', it.go ? '›' : it.letter);
+        link.append(mark, document.createTextNode(it.link));
+        b.appendChild(link);
+        b.addEventListener('click', () => showToast('Ad: ' + it.link));
+        return b;
+      }
+      b.appendChild(el('div', 'rname', it.name));
+      const sub = el('div', 'rsub');
+      sub.appendChild(document.createTextNode(it.cuisine ? it.cuisine + ' ·' : ''));
+      const star = el('span');
+      star.innerHTML = STAR_SVG;
+      sub.append(star, document.createTextNode(it.rating));
+      b.appendChild(sub);
+      const time = el('div', 'rtime');
+      const cour = el('span');
+      cour.innerHTML = COURIER_SVG;
+      time.append(cour, document.createTextNode(it.time + ' min'));
+      b.appendChild(time);
+      b.addEventListener('click', () => showToast(it.name));
+      return b;
+    }
+
+    function buildCarousel(c) {
+      const box = el('div', 'carousel');
+      const head = el('div', 'car-head');
+      const logo = document.createElement('img');
+      logo.src = IMG_DIR + 'logo_eats.jpg';
+      logo.alt = '';
+      const title = el('div', 'car-title');
+      title.appendChild(el('b', '', c.title));
+      if (c.sub) title.appendChild(el('small', '', c.sub));
+      head.append(logo, title);
+      if (c.more) {
+        const more = el('button', 'car-more', 'More');
+        more.type = 'button';
+        more.insertAdjacentHTML('beforeend', '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#21201F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>');
+        more.addEventListener('click', () => showToast(c.title));
+        head.appendChild(more);
+      } else if (c.arrow) {
+        const arr = el('button', 'car-arrow');
+        arr.type = 'button';
+        arr.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#21201F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+        arr.addEventListener('click', () => showToast(c.title));
+        head.appendChild(arr);
+      }
+      box.appendChild(head);
+      const row = el('div', 'car-items');
+      c.items.forEach((it) => {
+        const card = el('button', 'car-item');
+        card.type = 'button';
+        const wrap = el('div', 'ci-img');
+        const im = document.createElement('img');
+        im.src = IMG_DIR + it.img + '.jpg';
+        im.alt = '';
+        im.loading = 'lazy';
+        if (it.contain) im.className = 'contain';
+        wrap.appendChild(im);
+        card.append(wrap, el('b', '', it.head), el('span', '', it.text));
+        card.addEventListener('click', () => showToast(it.text));
+        row.appendChild(card);
+      });
+      box.appendChild(row);
+      return box;
+    }
+
+    // Лента-«кирпичная кладка»: каждая следующая карточка идёт в более короткую колонку
+    function buildMasonry(items) {
+      const mason = el('div', 'mason');
+      const cols = [el('div', 'mason-col'), el('div', 'mason-col')];
+      mason.append(cols[0], cols[1]);
+      document.getElementById('homeFeed').appendChild(mason);
+      items.forEach((it) => {
+        const card = buildFeedCard(it);
+        const target = cols[0].offsetHeight <= cols[1].offsetHeight ? cols[0] : cols[1];
+        target.appendChild(card);
+      });
+    }
+
+    function renderHomeFeed() {
+      const feed = document.getElementById('homeFeed');
+      feed.replaceChildren();
+      FEED.forEach((part) => {
+        if (typeof part === 'string') feed.appendChild(buildCarousel(CAROUSELS[part]));
+        else buildMasonry(part);
+      });
+    }
+    renderHomeFeed();
+
     // Keyboard accessibility for ride cards & Escape key
-    document.querySelectorAll('.ride-card.clickable').forEach((card) => {
+    document.querySelectorAll('.ride-card.clickable:not([data-custom])').forEach((card) => {
       card.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
@@ -1791,6 +2904,8 @@
           closeSheet();
         } else if (activeDetailScreen) {
           closeDetail();
+        } else if (navStack.length) {
+          popScreen();
         }
       }
     });
